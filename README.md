@@ -114,7 +114,7 @@ app.UseMcp();
 app.Run();
 ```
 
-That's a working MCP server. Point any MCP client at `http://localhost:5000/mcp` and it can discover and call your tools.
+Point any MCP client at `http://localhost:5000/mcp` and it can discover and call your tools.
 
 ### 2. Multiple MCP Servers
 

@@ -9,7 +9,7 @@
 
 Saucer.MCP is a library for hosting [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) servers in .NET applications. It lets you expose tools to AI clients — Claude, Cursor, Windsurf, or any MCP-compatible client — using the same attribute-based tool system as [Saucer.AI](https://github.com/martian-workshop/Saucer.AI).
 
-Register an MCP server, point it at your tools, and call `UseMcp()`. That's it.
+Register an MCP server, point it at your tools, and call `UseMcp()`
 
 ## Shared Tool System
 
@@ -19,7 +19,7 @@ Saucer.MCP and [Saucer.AI](https://github.com/martian-workshop/Saucer.AI) share 
 - **Exposed over MCP** to external AI clients via Saucer.MCP
 - **Packaged in a shared library** and consumed by either
 
-This means you can develop and test tools locally against a Saucer.AI orchestrator, then expose them over MCP without changing a line of tool code. Or do both at the same time — the same tool class serves local orchestration and external MCP clients simultaneously.
+This means you can develop and test tools locally against a Saucer.AI orchestrator, then expose them over MCP without changing a line of tool code. This creates a great deal of flexibility — the same tool class serves local orchestration and external MCP clients.
 
 ```
 ┌──────────────────────────────────────────┐
@@ -41,12 +41,12 @@ This means you can develop and test tools locally against a Saucer.AI orchestrat
 
 - **Simple setup** — `AddMcp()` to register, `UseMcp()` to map endpoints. Standard ASP.NET Core patterns.
 - **Attribute-based tools** — Same `[AgentTool]` / `[ToolParam]` system as [Saucer.AI](https://github.com/martian-workshop/Saucer.AI). No separate tool definitions needed.
-- **Multiple servers per host** — Register multiple MCP server instances on the same application, each with its own endpoint, tools, and instructions. Uses .NET keyed services.
-- **Composable toolsets** — Assign all registered tools or specific tool service classes to each MCP server.
-- **Dynamic instructions** — Provide static text, load from a file, or generate instructions dynamically at initialize time with a factory function.
-- **Transport-agnostic dispatcher** — The core `McpDispatcher` handles JSON-RPC routing and tool invocation with no knowledge of HTTP. The ASP.NET layer is a thin transport adapter.
+- **Multiple servers per host** — Register multiple MCP server instances on the same application, each with its own endpoint, tools, and instructions. 
+- **Composable toolsets** — Assign all registered tools or specific toolsets to each MCP server.
+- **Dynamic instructions** — Provide static text, load from a file, or generate instructions dynamically with a factory function to serve availability or user licensing/permissions.
+- **Transport-agnostic dispatcher** — The core `McpDispatcher` handles JSON-RPC routing and tool invocation with no dependecny on HTTP or other speficic transport(s). 
 - **MCP protocol compliant** — Implements `initialize`, `ping`, `tools/list`, and `tools/call` per the MCP specification.
-- **Tool portability** — Tools live in your code, not in the server. Package them in a class library, reference it from multiple hosts, and expose them locally or over MCP as needed.
+- **Tool portability** — Tools can be packaged in the host applicatiom or a class library. 
 
 ## System Requirements
 
@@ -55,7 +55,7 @@ This means you can develop and test tools locally against a Saucer.AI orchestrat
 
 ## Installation
 
-*Saucer.MCP is an internal framework used by The Martian Workshop and its partners. Source code is not currently distributed.*
+*Saucer.MCP is an internal framework used by The Martian Workshop and its potential partners. Source code is not currently distributed.*
 
 ## Quickstart
 
@@ -118,7 +118,7 @@ That's a working MCP server. Point any MCP client at `http://localhost:5000/mcp`
 
 ### 2. Multiple MCP Servers
 
-A single host can serve multiple MCP server instances, each with different tools and instructions.
+If needed, a single host can serve multiple MCP server instances, each with different tools and instructions. 
 
 ```csharp
 // Register tools
@@ -172,7 +172,7 @@ builder.Services.AddMcp("Analysis", "/mcp/analysis")
 
 ### 4. Shared Tools — Local and MCP Together
 
-The same tool classes can serve both a Saucer.AI orchestrator and an MCP server in the same application:
+The same tool classes can even serve both a Saucer.AI orchestrator and an MCP server in the same application (useful for test/dev cycles and/or local development):
 
 ```csharp
 // Register tools once
@@ -199,8 +199,6 @@ var app = builder.Build();
 app.UseMcp();
 app.Run();
 ```
-
-No duplication. The tools are defined once, registered once, and available through both channels.
 
 ## Where to Go Next
 
